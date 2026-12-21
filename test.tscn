@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dbmo3p71fwyq6"]
+
+[ext_resource type="PackedScene" uid="uid://dobqdniskll8d" path="res://player.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://bdmx4knm4py4e" path="res://soul.tscn" id="2_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://clefk81ufkv1w" path="res://level_end.tscn" id="3_6uqi0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8uh7m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6uqi0"]
+size = Vector2(90, 391)
+
+[node name="Node2D" type="Node2D" unique_id=1666508288]
+
+[node name="Player" parent="." unique_id=2006157617 instance=ExtResource("1_37kl0")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=289772716]
+position = Vector2(-4, -406)
+offset = Vector2(0, -78.71)
+zoom = Vector2(0.465, 0.465)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1071062992]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=505856721]
+position = Vector2(0, 147.345)
+scale = Vector2(69.04, 3.495)
+shape = SubResource("RectangleShape2D_8uh7m")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D" unique_id=1413740697]
+offset_left = -9.805909
+offset_top = -10.399142
+offset_right = 10.153533
+offset_bottom = 10.773963
+offset_transform_enabled = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Soul" parent="." unique_id=1694471790 instance=ExtResource("2_8uh7m")]
+position = Vector2(303, -189)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1454335423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2089588133]
+position = Vector2(4, -7.5)
+shape = SubResource("RectangleShape2D_6uqi0")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=1710220840]
+offset_left = -41.0
+offset_top = -207.0
+offset_right = 49.43
+offset_bottom = 292.99976
+
+[node name="LevelEnd" parent="StaticBody2D2" unique_id=217020357 instance=ExtResource("3_6uqi0")]
+position = Vector2(108, 54)
+next_level = "uid://dt62su4jxsgt"

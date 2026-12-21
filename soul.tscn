@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bdmx4knm4py4e"]
+
+[ext_resource type="Script" uid="uid://c6njrcutct24m" path="res://soul.gd" id="1_7iwn2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7iwn2"]
+
+[sub_resource type="Gradient" id="Gradient_nq8dp"]
+offsets = PackedFloat32Array(0.9954751, 1)
+colors = PackedColorArray(0.26580566, 0.0014399635, 0.7267268, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37kl0"]
+gradient = SubResource("Gradient_nq8dp")
+height = 92
+
+[node name="Soul" type="Area2D" unique_id=1694471790]
+script = ExtResource("1_7iwn2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1294692050]
+scale = Vector2(3.2, 4.6)
+shape = SubResource("RectangleShape2D_7iwn2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=574435495]
+texture = SubResource("GradientTexture2D_37kl0")
